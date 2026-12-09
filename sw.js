@@ -1,4 +1,150 @@
-const CACHE='samara-kiosk-v2';const CORE=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];const ASSETS=["https://samaraadventures.com/wp-content/uploads/2024/11/Sky-tram-arenal-volcano-18-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/Turtle-Night-Tour-4-1024x768.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/arenal1-683x1024.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/baytobay-1024x768.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/ftnwalk-ext172-3461-1024x684.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/hero-ocean-tours-1024x768.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/jose-leon-9SnkePIGG_8-unsplash-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/monkey-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/mtvtrek-101-7934-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/mtvwalk-083-4981-1-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/oceanseafari-1024x768.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/rafting.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/tubing.webp", "https://samaraadventures.com/wp-content/uploads/2024/11/where-to-see-sloths-in-costa-rica.webp", "https://samaraadventures.com/wp-content/uploads/2024/12/318967295_224423206598941_6426960449446786856_n-1024x681.webp", "https://samaraadventures.com/wp-content/uploads/2024/12/Imagen-de-WhatsApp-2023-07-17-a-las-11.08.04-768x1024.webp", "https://samaraadventures.com/wp-content/uploads/2024/12/Ocean-Kayak-Snorkel-1.webp", "https://samaraadventures.com/wp-content/uploads/2024/12/SUP3-1024x776.webp", "https://samaraadventures.com/wp-content/uploads/2024/12/barra-honda-1024x683.jpg", "https://samaraadventures.com/wp-content/uploads/2024/12/blue-zone-costa-rica-1024x682.jpg", "https://samaraadventures.com/wp-content/uploads/2024/12/horsebackriding-768x1024.jpeg", "https://samaraadventures.com/wp-content/uploads/2024/12/kayak-1024x683.jpg", "https://samaraadventures.com/wp-content/uploads/2024/12/laparoja-1024x678.jpg", "https://samaraadventures.com/wp-content/uploads/2025/01/Samara-Trails-Hike-4-1024x1020.webp", "https://samaraadventures.com/wp-content/uploads/2025/01/nimbu-scaled-e1736288018582-1024x850.webp", "https://samaraadventures.com/wp-content/uploads/2025/01/numu-1024x683.webp", "https://samaraadventures.com/wp-content/uploads/2025/01/sunset-party-1024x576.webp", "https://samaraadventures.com/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-18-at-11.21.53-768x1024.webp", "https://samaraadventures.com/wp-content/uploads/2025/02/bote-pesca-1024x576.webp", "https://samaraadventures.com/wp-content/uploads/2025/08/IMG-20250217-WA0033-1024x576.jpg", "https://samaraadventures.com/wp-content/uploads/2025/08/Leona-Waterfall.jpg", "https://samaraadventures.com/wp-content/uploads/2025/12/Sunset-Paddle-3-1024x768.jpg", "https://samaraadventures.com/wp-content/uploads/2026/08/WhatsApp-Image-2023-07-26-at-13.17.04-768x1024.jpg", "images/island-boat-extra-01.jpg", "images/island-boat-extra-02.jpg", "images/island-boat-extra-03.jpg", "images/island-boat-extra-04.jpg", "images/island-boat-extra-05.jpg", "images/island-boat-extra-06.jpg", "images/island-boat-extra-07.jpg", "images/photo-00.jpg", "images/photo-01.png", "images/photo-02.jpg", "images/photo-03.jpg", "images/photo-04.jpg", "images/photo-05.jpg", "images/photo-06.jpg", "images/photo-07.jpg", "images/photo-08.jpg", "images/photo-09.jpg", "images/photo-10.jpg", "images/river-kayak-extra-01.jpg", "images/river-kayak-extra-02.jpg", "images/river-kayak-extra-03.jpg", "images/river-kayak-extra-04.jpg", "images/river-kayak-extra-05.jpg", "images/samara-trails-colibri.jpg", "images/samara-trails-extra-01.jpg", "images/samara-trails-extra-02.jpg", "images/samara-trails-extra-03.jpg", "images/samara-trails-extra-04.jpg", "images/samara-trails-extra-05.jpg", "images/samara-trails-extra-06.jpg", "images/samara-trails-extra-07.jpg", "images/samara-trails-extra-08.jpg", "images/stand-up-paddle-extra-01.jpg", "images/stand-up-paddle-extra-02.jpg", "images/stand-up-paddle-extra-03.jpg", "images/stand-up-paddle-extra-04.jpg", "images/sunset-cruise-extra-01.jpg", "images/sunset-cruise-extra-02.jpg", "images/sunset-cruise-extra-03.jpg", "images/sunset-cruise-extra-04.jpg", "images/sunset-cruise-extra-05.jpg", "images/sunset-cruise-extra-06.jpg", "images/sunset-cruise-extra-07.jpg"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
-self.addEventListener('message',e=>{if(e.data?.type!=='prepare')return;e.waitUntil((async()=>{const c=await caches.open(CACHE);let failed=0;for(let i=0;i<ASSETS.length;i+=6)await Promise.all(ASSETS.slice(i,i+6).map(async u=>{try{const req=new Request(new URL(u,self.registration.scope),{mode:u.startsWith('https:')?'no-cors':'same-origin'});if(await c.match(req))return;const r=await fetch(req);if(!r.ok&&r.type!=='opaque')throw Error();await c.put(req,r);}catch{failed++;}}));e.source?.postMessage({type:'offline-status',failed});})());});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith((async()=>{const c=await caches.open(CACHE);if(e.request.mode==='navigate'){try{const r=await fetch(e.request);if(r.ok)await c.put('./index.html',r.clone());return r;}catch{return await c.match('./index.html');}}const cached=await c.match(e.request);if(cached)return cached;try{const r=await fetch(e.request);if(r.ok||r.type==='opaque')await c.put(e.request,r.clone());return r;}catch{return Response.error();}})());});
+// Sámara Adventures — actualización automática y modo offline.
+// Conserva la caché de instalaciones anteriores.
+const CACHE = 'samara-kiosk-v2';
+const INDEX = new URL('index.html', self.registration.scope).href;
+const CORE = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const REV_META = /(<meta name="catalog-content-revision" content=")[^"]*(")/;
+const IMAGE_RE = /(?:https:\/\/[^\s'"<>(),]+\/|images\/)[^\s'"<>(),]+\.(?:webp|jpe?g|png|gif|svg|avif)(?:\?[^\s'"<>(),]*)?/gi;
+let checking;
+let preparing;
+let assetRevision = '';
+
+async function revision(html) {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(html));
+  return Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2, '0')).join('');
+}
+async function validIndex(response) {
+  if (!response || !response.ok) throw new Error('Catalog unavailable');
+  const html = await response.clone().text();
+  if (!html.includes('Sámara Adventures') || !html.includes('tour-oceanseafari')) throw new Error('Invalid catalog');
+  return { response, html, hash: await revision(html) };
+}
+async function downloadIndex() {
+  return validIndex(await fetch(INDEX, { cache: 'no-store', credentials: 'same-origin' }));
+}
+async function storedIndex(cache) {
+  return validIndex(await cache.match(INDEX));
+}
+async function saveIndex(cache, result) {
+  await cache.put(INDEX, result.response.clone());
+}
+function pageResponse(result) {
+  const html = result.html.replace(REV_META, (_, start, end) => start + result.hash + end);
+  const headers = new Headers(result.response.headers);
+  for (const key of ['content-length', 'content-encoding', 'etag', 'last-modified']) headers.delete(key);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'no-store');
+  return new Response(html, { status: 200, headers });
+}
+async function navigation() {
+  const cache = await caches.open(CACHE);
+  try {
+    const result = await downloadIndex();
+    await saveIndex(cache, result);
+    return pageResponse(result);
+  } catch {
+    try { return pageResponse(await storedIndex(cache)); }
+    catch { return new Response('Catálogo no disponible sin conexión. / Offline catalog unavailable.', {status: 503, headers:{'Content-Type':'text/plain; charset=utf-8'}}); }
+  }
+}
+function fetchLatest() {
+  if (!checking) checking = (async () => {
+    const cache = await caches.open(CACHE);
+    const result = await downloadIndex();
+    await saveIndex(cache, result);
+    return result;
+  })().finally(() => { checking = null; });
+  return checking;
+}
+async function prepare() {
+  if (preparing) return preparing;
+  preparing = (async () => {
+    const cache = await caches.open(CACHE);
+    let result;
+    try { result = await storedIndex(cache); }
+    catch { result = await fetchLatest(); }
+    const assets = [...new Set([...CORE, ...(result.html.match(IMAGE_RE) || [])])];
+    let failed = 0;
+    for (let i = 0; i < assets.length; i += 6) {
+      await Promise.all(assets.slice(i, i + 6).map(async path => {
+        try {
+          const url = new URL(path, self.registration.scope);
+          const req = new Request(url, { mode: url.origin === self.location.origin ? 'same-origin' : 'no-cors' });
+          if (await cache.match(req)) return;
+          const response = await fetch(req);
+          if (!response.ok && response.type !== 'opaque') throw new Error('Unavailable');
+          await cache.put(req, response);
+        } catch { failed++; }
+      }));
+    }
+    if (!failed) assetRevision = result.hash;
+    return { type: 'offline-status', failed };
+  })().finally(() => { preparing = null; });
+  return preparing;
+}
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  try { await saveIndex(cache, await downloadIndex()); }
+  catch { await storedIndex(cache); }
+  await Promise.allSettled(CORE.map(async path => {
+    const url = new URL(path, self.registration.scope);
+    if (!(await cache.match(url))) await cache.add(url);
+  }));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') {
+    event.waitUntil(self.skipWaiting()); return;
+  }
+  if (event.data?.type === 'prepare') {
+    event.waitUntil(prepare().then(result => event.source?.postMessage(result)).catch(() => event.source?.postMessage({type:'offline-status',failed:1})));
+    return;
+  }
+  if (event.data?.type !== 'CHECK_CATALOG_UPDATE') return;
+  event.waitUntil((async () => {
+    try {
+      const result = await fetchLatest();
+      if (event.data.revision !== result.hash) {
+        event.source?.postMessage({type:'catalog-update-ready',revision:result.hash});
+      }
+      if (assetRevision !== result.hash) {
+        const prepared = await prepare();
+        event.source?.postMessage(prepared);
+      }
+    } catch { /* Offline: keep existing version and retry on the next check. */ }
+  })());
+});
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (req.mode === 'navigate' && [INDEX, self.registration.scope].includes(url.origin + url.pathname)) {
+    event.respondWith(navigation()); return;
+  }
+  // Refresh same-origin images in the background, preserving instant offline display.
+  // The first load of a newly named picture obtains its current network version.
+  if (req.destination === 'image' || /\.(?:webp|jpe?g|png|gif|svg|avif)$/i.test(url.pathname)) {
+    const cached = caches.open(CACHE).then(c => c.match(req));
+    const refresh = (async () => {
+      const c = await caches.open(CACHE);
+      const response = await fetch(req, {cache:'no-cache'});
+      if (response.ok || response.type === 'opaque') await c.put(req, response.clone());
+      return response;
+    })();
+    event.waitUntil(refresh.then(()=>{},()=>{}));
+    event.respondWith((async () => (await cached) || await refresh.catch(()=>Response.error()))());
+    return;
+  }
+  // Keep the existing offline support for static files; never cache arbitrary external pages.
+  if (['style','font','script','manifest'].includes(req.destination)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await fetch(req);
+        if (response.ok || response.type === 'opaque') await cache.put(req,response.clone());
+        return response;
+      } catch { return (await cache.match(req)) || Response.error(); }
+    })());
+  }
+});
